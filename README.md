@@ -4,17 +4,17 @@ Binary classification of chest X-rays — **Normal** vs **Pleural Effusion** —
 
 ## Dataset
 
-700 grayscale images (350 normal + 350 effusion) from **NIH ChestX-ray14**, resized to 64×64 and min-max normalized to [0, 1].
-
-The images are **not** included in this repository. To run the notebook, place them in the following structure:
+No images are shipped with this repository — **you bring your own**. The notebook is not tied to a specific dataset: drop any `.png` images into two class folders and it will load, preprocess and train on them.
 
 ```
 data/
-├── effusion/   # .png images of pleural effusion (label 1)
-└── normal/     # .png images of normal chest X-rays (label 0)
+├── effusion/   # .png images for class 1
+└── normal/     # .png images for class 0
 ```
 
-The notebook reads from `data/` by default (`data_dir = "data"` in the loading cell). Adjust if needed.
+Each image is converted to grayscale, resized to 64×64 and min-max normalized to [0, 1], so any resolution or color input works. The notebook reads from `data/` by default (`data_dir = "data"` in the loading cell); rename the folders or change that variable to suit your own classes.
+
+The original work used 700 images (350 normal + 350 effusion) from **NIH ChestX-ray14**.
 
 ## Models
 
