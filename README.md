@@ -46,7 +46,7 @@ pip install -r requirements.txt  # CPU-only PyTorch: pip install torch --index-u
 jupyter notebook
 ```
 
-Open either notebook. Results are reproducible via a fixed seed (`SEED = 42`), though Keras and PyTorch use different RNGs, so initial weights, shuffling and dropout masks differ between them.
+Open either notebook; figures are written to `results/`. Results are reproducible via a fixed seed (`SEED = 42`), though Keras and PyTorch use different RNGs, so initial weights, shuffling and dropout masks differ between them.
 
 ## Keras vs PyTorch results
 
@@ -60,3 +60,30 @@ Test set (140 images), 0.5 threshold, single run with `SEED = 42`.
 | Model 2 (5 Conv) | PyTorch | 0.8429 | 0.8000 | 0.9143 | 0.8533 | 0.9202 |
 
 With only 140 test images and validation loss that fluctuates between epochs, differences of a few points between frameworks are within run-to-run noise, not a real framework effect.
+
+## Results folder
+
+Both notebooks save every figure to `results/` (created automatically), suffixed with the framework:
+
+```
+results/
+├── class_distribution_{keras,pytorch}.png
+├── examples_{keras,pytorch}.png
+├── roc_individual_{keras,pytorch}.png
+├── roc_comparison_{keras,pytorch}.png
+├── training_model1_{keras,pytorch}.png
+├── training_model2_{keras,pytorch}.png
+└── confusion_matrices_{keras,pytorch}.png
+```
+
+Comparative ROC curves:
+
+| Keras | PyTorch |
+|---|---|
+| ![ROC Keras](results/roc_comparison_keras.png) | ![ROC PyTorch](results/roc_comparison_pytorch.png) |
+
+Confusion matrices:
+
+| Keras | PyTorch |
+|---|---|
+| ![CM Keras](results/confusion_matrices_keras.png) | ![CM PyTorch](results/confusion_matrices_pytorch.png) |
